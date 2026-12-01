@@ -18,8 +18,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract plugin source
-        run: unzip -o "DeSCinematicEngine-slice6 (2).zip" -d .
+      - name: Extract patched plugin source
+        run: unzip -o "DeSCinematicEngine-slice6 (2)-fixed.zip" -d .
 
       - name: Setup Java 25
         uses: actions/setup-java@v4
@@ -47,19 +47,19 @@ jobs:
         working-directory: DeSCinematicEngine
         run: |
           cd resourcepack
-          zip -X -r ../DeS-Cinematic-Pack-Additions.zip .
+          zip -X -r ../../DeS-Cinematic-Pack-Additions.zip .
 
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
           name: DeSCinematicEngine-JAR
-          path: DeSCinematicEngine/build/libs/DeSCinematicEngine-*.jar
+          path: DeSCinematicEngine/build/libs/*.jar
           if-no-files-found: error
 
       - name: Upload resource pack
         uses: actions/upload-artifact@v4
         with:
           name: DeS-Cinematic-Pack-Additions
-          path: DeSCinematicEngine/DeS-Cinematic-Pack-Additions.zip
+          path: DeS-Cinematic-Pack-Additions.zip
           if-no-files-found: error
           
